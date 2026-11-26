@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: capstone
+  labels:
+    app: shopstream
+    owner: rishav-2301730245

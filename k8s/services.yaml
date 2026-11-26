@@ -1,0 +1,28 @@
+# One Service selects BOTH slots (app: shopstream) so the stable and
+# canary pods share traffic by replica count = weighted canary routing.
+apiVersion: v1
+kind: Service
+metadata:
+  name: shopstream
+  namespace: capstone
+spec:
+  selector:
+    app: shopstream
+  ports:
+    - port: 80
+      targetPort: 5000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shopstream-canary-direct
+  namespace: capstone
+spec:
+  selector:
+    app: shopstream
+    slot: canary
+  ports:
+    - port: 80
+      targetPort: 5000
+  type: ClusterIP

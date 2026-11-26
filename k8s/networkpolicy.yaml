@@ -1,0 +1,16 @@
+# Default-deny ingress, then allow only traffic to the app port.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shopstream-default-deny
+  namespace: capstone
+spec:
+  podSelector:
+    matchLabels:
+      app: shopstream
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 5000

@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shopstream-canary
+  namespace: capstone
+  labels:
+    app: shopstream
+    slot: canary
+spec:
+  replicas: 1                      # ~25% of traffic alongside 3 stable pods
+  selector:
+    matchLabels:
+      app: shopstream
+      slot: canary
+  template:
+    metadata:
+      labels:
+        app: shopstream
+        slot: canary
+        version: "1.1.0"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: shopstream
+          image: shopstream-app:1.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_VERSION
+              value: "1.1.0"
+            - name: DEPLOY_SLOT
+              value: "canary"
+            - name: FAULT_RATE
+              value: "0.0"          # flip up to simulate a bad build
+            - name: API_SIGNING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: shopstream-secret
+                  key: API_SIGNING_KEY
+          readinessProbe:
+            httpGet: { path: /ready, port: 5000 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: 5000 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests: { cpu: "50m", memory: "64Mi" }
+            limits:   { cpu: "250m", memory: "128Mi" }

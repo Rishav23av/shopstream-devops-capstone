@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shopstream-config
+  namespace: capstone
+data:
+  APP_NAME: "shopstream"
+  LOG_FORMAT: "json"
+  DB_PATH: "/data/shopstream.db"
