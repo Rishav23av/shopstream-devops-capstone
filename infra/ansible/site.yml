@@ -1,0 +1,31 @@
+---
+# Idempotent host provisioning for the ShopStream capstone.
+# Running it twice makes no further changes (the DevOps "idempotent" property).
+- name: Provision ShopStream host
+  hosts: local
+  gather_facts: true
+  tasks:
+    - name: Ensure application directory exists
+      ansible.builtin.file:
+        path: /opt/shopstream
+        state: directory
+        mode: "0755"
+
+    - name: Ensure data directory exists
+      ansible.builtin.file:
+        path: /opt/shopstream/data
+        state: directory
+        mode: "0750"
+
+    - name: Drop a managed runtime config (declarative)
+      ansible.builtin.copy:
+        dest: /opt/shopstream/runtime.env
+        mode: "0640"
+        content: |
+          APP_NAME=shopstream
+          DB_PATH=/opt/shopstream/data/shopstream.db
+          LOG_FORMAT=json
+
+    - name: Report provisioning result
+      ansible.builtin.debug:
+        msg: "ShopStream host provisioned (idempotent)."
