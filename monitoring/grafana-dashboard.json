@@ -1,0 +1,38 @@
+{
+  "title": "ShopStream - Service SLOs",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Request rate (req/s)",
+      "targets": [
+        { "expr": "sum(rate(shopstream_http_requests_total[1m]))" }
+      ],
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 }
+    },
+    {
+      "type": "stat",
+      "title": "Error rate (%)",
+      "targets": [
+        { "expr": "100 * sum(rate(shopstream_http_errors_total[2m])) / sum(rate(shopstream_http_requests_total[2m]))" }
+      ],
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 0 }
+    },
+    {
+      "type": "stat",
+      "title": "Orders stored",
+      "targets": [
+        { "expr": "max(shopstream_records_total)" }
+      ],
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 0 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Requests by version/slot",
+      "targets": [
+        { "expr": "sum by (slot) (rate(shopstream_http_requests_total[1m]))" }
+      ],
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 6 }
+    }
+  ]
+}

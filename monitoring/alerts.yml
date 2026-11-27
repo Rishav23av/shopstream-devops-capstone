@@ -1,0 +1,21 @@
+groups:
+  - name: shopstream-slo
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          (sum(rate(shopstream_http_errors_total[2m]))
+           / sum(rate(shopstream_http_requests_total[2m]))) > 0.20
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ShopStream error rate above 20% SLO"
+          description: "Canary/stable error budget breached - trigger rollback."
+
+      - alert: CanaryDown
+        expr: up{job="shopstream"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ShopStream target is down"
