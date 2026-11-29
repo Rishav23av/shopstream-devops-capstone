@@ -1,0 +1,6 @@
+########## OBSERVABILITY + LOGGING ##########
+  docker compose up  -> Prometheus :9090 scrapes shopstream:5000/metrics
+  Grafana :3000 imports monitoring/grafana-dashboard.json
+  Alert rule HighErrorRate fires when 5xx/total > 20% for 1m
+  App emits one structured JSON log line per request (see logging/sample-logs.jsonl)
+  Logstash pipeline tags status>=500 as server_error and ships to Elasticsearch

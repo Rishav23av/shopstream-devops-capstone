@@ -1,0 +1,14 @@
+########## DR BACKUP ##########
+### DR backup @ 20261202T040336Z
+ee1439f7f802bd86decb4884cc4a5951d821e6651843704f924cdb2511c64920  ./dr/backups/shopstream-20261202T040336Z.db
+>> Backup written: ./dr/backups/shopstream-20261202T040336Z.db
+DONE
+########## DR RESTORE+FAILOVER ##########
+### DR restore + failover
+Latest backup: ./dr/backups/shopstream-20261202T040336Z.db
+Verifying SHA-256 ... OK
+Simulating disaster: removing primary DB /tmp/shopstream_demo.db
+>> Restored 2 rows.
+>> RTO = 18.0 ms   |   RPO = 0 (restored from verified backup)
+>> Standby promoted to primary. Service recovered.
+DONE

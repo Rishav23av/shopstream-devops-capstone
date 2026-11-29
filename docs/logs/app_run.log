@@ -1,0 +1,19 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5055
+ * Running on http://10.18.75.40:5055
+[33mPress CTRL+C to quit[0m
+{"ts": "2026-12-02T09:33:27", "level": "info", "service": "shopstream", "version": "1.0.0", "slot": "stable", "path": "/health", "status": 200, "trace_id": "a682b90d1cbc"}
+127.0.0.1 - - [02/Dec/2026 09:33:27] "GET /health HTTP/1.1" 200 -
+{"ts": "2026-12-02T09:33:27", "level": "info", "service": "shopstream", "version": "1.0.0", "slot": "stable", "path": "/", "status": 200, "trace_id": "631227bab829"}
+127.0.0.1 - - [02/Dec/2026 09:33:27] "GET / HTTP/1.1" 200 -
+{"ts": "2026-12-02T09:33:27", "level": "info", "service": "shopstream", "version": "1.0.0", "slot": "stable", "path": "/api/orders", "status": 201, "trace_id": "b221611ef8a1"}
+127.0.0.1 - - [02/Dec/2026 09:33:27] "[35m[1mPOST /api/orders HTTP/1.1[0m" 201 -
+{"ts": "2026-12-02T09:33:27", "level": "info", "service": "shopstream", "version": "1.0.0", "slot": "stable", "path": "/api/orders", "status": 201, "trace_id": "47ebe0a54b2f"}
+127.0.0.1 - - [02/Dec/2026 09:33:27] "[35m[1mPOST /api/orders HTTP/1.1[0m" 201 -
+{"ts": "2026-12-02T09:33:27", "level": "info", "service": "shopstream", "version": "1.0.0", "slot": "stable", "path": "/api/orders", "status": 200, "trace_id": "0ca8680a0708"}
+127.0.0.1 - - [02/Dec/2026 09:33:27] "GET /api/orders HTTP/1.1" 200 -
+{"ts": "2026-12-02T09:33:27", "level": "info", "service": "shopstream", "version": "1.0.0", "slot": "stable", "path": "/metrics", "status": 200, "trace_id": "69ace13e699c"}
+127.0.0.1 - - [02/Dec/2026 09:33:27] "GET /metrics HTTP/1.1" 200 -

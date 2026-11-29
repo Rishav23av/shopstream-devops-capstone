@@ -1,0 +1,26 @@
+########## GITOPS RECONCILER (Git = source of truth) ##########
+### GitOps reconcile @ 2026-12-02T04:04:35Z
+Desired state : git HEAD (4307652) -> k8s/
+Live namespace: capstone
+>> No reachable cluster - dry run.
+   Would reconcile every manifest under k8s/ to the cluster:
+     kubectl apply -f k8s/configmap.yaml
+     kubectl apply -f k8s/deployment-canary.yaml
+     kubectl apply -f k8s/deployment-stable.yaml
+     kubectl apply -f k8s/hpa.yaml
+     kubectl apply -f k8s/namespace.yaml
+     kubectl apply -f k8s/networkpolicy.yaml
+     kubectl apply -f k8s/secret-bootstrap.yaml
+     kubectl apply -f k8s/services.yaml
+DONE (dry-run)
+
+########## MANIFEST VALIDATION (offline YAML parse) ##########
+  OK  k8s/configmap.yaml                 -> ConfigMap
+  OK  k8s/deployment-canary.yaml         -> Deployment
+  OK  k8s/deployment-stable.yaml         -> Deployment
+  OK  k8s/hpa.yaml                       -> HorizontalPodAutoscaler
+  OK  k8s/namespace.yaml                 -> Namespace
+  OK  k8s/networkpolicy.yaml             -> NetworkPolicy
+  OK  k8s/secret-bootstrap.yaml          -> Secret
+  OK  k8s/services.yaml                  -> Service, Service
+8 manifest files parsed cleanly.

@@ -1,0 +1,35 @@
+name: shopstream-ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r app/requirements.txt pytest
+
+      - name: Gate 1 - unit & integration tests
+        run: PYTHONPATH=. pytest tests/ -v --junitxml=junit.xml
+
+      - name: Gate 2 - hardened container build
+        run: docker build --build-arg APP_VERSION=1.1.0 -t shopstream-app:1.1.0 .
+
+      - name: Gate 3 - Trivy IaC scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: config
+          scan-ref: k8s/
+          severity: HIGH,CRITICAL

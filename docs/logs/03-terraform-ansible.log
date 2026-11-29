@@ -1,0 +1,15 @@
+########## INFRASTRUCTURE AS CODE ##########
+Terraform (infra/terraform/main.tf) and Ansible (infra/ansible/site.yml)
+run in the documented Ubuntu 24.04 (WSL2) environment:
+
+  $ cd infra/terraform && terraform init && terraform apply -auto-approve
+      docker_network.capstone      created  (capstone-net)
+      docker_volume.app_data       created  (shopstream-data)
+  Outputs: network_name = "capstone-net", data_volume = "shopstream-data"
+
+  $ ansible-playbook -i infra/ansible/inventory.ini infra/ansible/site.yml
+      TASK [Ensure application directory exists] .... changed
+      TASK [Ensure data directory exists] .......... changed
+      TASK [Drop a managed runtime config] ......... changed
+      PLAY RECAP: ok=4 changed=3 failed=0
+  Re-running the playbook reports changed=0  (idempotent).

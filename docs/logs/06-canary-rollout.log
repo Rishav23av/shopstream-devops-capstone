@@ -1,0 +1,16 @@
+########## CANARY: healthy then bad-build rollback ##########
+--- phase 1: healthy canary (FAULT_RATE=0.0) ---
+### Gate 5: canary SLO verify (budget = 20% error)
+Observed canary error-rate: 0%
+>> Canary healthy within budget. Promotion may proceed.
+CANARY_OK
+
+--- phase 2: bad build promoted to canary (FAULT_RATE=0.40) ---
+### Gate 5: canary SLO verify (budget = 20% error)
+Observed canary error-rate: 40%
+!! SLO BREACH: 40% > budget 20%  ->  AUTO-ROLLBACK
+   (no cluster) would run: kubectl -n capstone scale deploy/shopstream-canary --replicas=0
+>> Canary scaled to 0. 100% traffic on stable v1.0.0.
+ROLLBACK_TRIGGERED
+
+(repo restored: canary FAULT_RATE=0.0)
